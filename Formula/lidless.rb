@@ -7,8 +7,7 @@ class Lidless < Formula
   license "MIT"
 
   depends_on :macos
-  depends_on xcode: ["15.0", :build]
-
+  
   def install
     system "swiftc", "-O", "main.swift", "-o", "Lidless"
     system "./Lidless", "--self-test"
