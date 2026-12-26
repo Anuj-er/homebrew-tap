@@ -1,9 +1,9 @@
 class Lidless < Formula
   desc "Tiny menu-bar app that keeps your Mac awake with the lid closed"
   homepage "https://github.com/Anuj-er/Lidless"
-  url "https://github.com/Anuj-er/Lidless/archive/refs/tags/v2.1.0.tar.gz"
-  version "2.1.0"
-  sha256 "ea9805f4e4278113e7af5d688a1f34bbfe676a140ee9966ab6484b8f0170ef92"
+  url "https://github.com/Anuj-er/Lidless/archive/refs/tags/v2.1.1.tar.gz"
+  version "2.1.1"
+  sha256 "5a8aea0a3e67648e1e8999086d13866bfd88d3483f63626d90c7d96db6e2ec50"
   license "MIT"
 
   depends_on :macos
@@ -21,9 +21,7 @@ class Lidless < Formula
     (app/"MacOS").install "Lidless"
     (app/"Resources").install "assets/AppIcon.icns"
     (app/"Resources").install "LICENSE" => "LICENSE.txt"
-    if File.exist?("scripts/make-guide.py")
-      system "python3", "scripts/make-guide.py", app/"Resources/Lidless.html"
-    end
+    system "/usr/bin/python3", "scripts/make-guide.py", app/"Resources/Lidless.html"
     (app/"Info.plist").write <<~PLIST
       <?xml version="1.0" encoding="UTF-8"?>
       <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -64,12 +62,17 @@ class Lidless < Formula
       No Terminal commands are needed for sleep access. If prompted, choose
       Set Up Sleep Access and approve the macOS administrator prompt.
       If you choose Not Now, you can finish from the cup in the menu bar.
+      Open Settings → Help & Privacy for the offline guide.
     EOS
   end
 
   test do
     assert_path_exists prefix/"Lidless.app/Contents/Resources/AppIcon.icns"
     assert_path_exists prefix/"Lidless.app/Contents/Resources/LICENSE.txt"
+    guide = (prefix/"Lidless.app/Contents/Resources/Lidless.html").read
+    %w[support privacy terms security license].each do |section|
+      assert_includes guide, %(<article id="#{section}">)
+    end
     system "/usr/bin/codesign", "--verify", "--strict", prefix/"Lidless.app"
     system bin/"lidless", "--self-test"
   end

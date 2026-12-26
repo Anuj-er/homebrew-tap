@@ -24,6 +24,9 @@ this step. Choose **Set Up Sleep Access** and approve the macOS administrator
 prompt. If access is already configured, Lidless skips this step. If you
 choose **Not Now**, you can try again from the menu-bar cup.
 
+Open **Settings → Help & Privacy** in Lidless to read the guide offline.
+For security issues, [report a vulnerability privately](https://github.com/Anuj-er/Lidless/security/advisories/new).
+
 Prefer to install without Terminal too? Download the
 [Lidless DMG](https://github.com/Anuj-er/Lidless/releases/latest) and drag
 Lidless to Applications.
