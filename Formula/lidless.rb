@@ -20,8 +20,8 @@ class Lidless < Formula
     (app/"MacOS").mkpath
     (app/"MacOS").install "Lidless"
     (app/"Resources").install "assets/AppIcon.icns"
-    (app/"Resources").install "LICENSE" => "LICENSE.txt"
     system "/usr/bin/python3", "scripts/make-guide.py", app/"Resources/Lidless.html"
+    cp "LICENSE", app/"Resources/LICENSE.txt"
     (app/"Info.plist").write <<~PLIST
       <?xml version="1.0" encoding="UTF-8"?>
       <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
