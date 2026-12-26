@@ -1,11 +1,10 @@
 class Lidless < Formula
   desc "Tiny menu-bar app that keeps your Mac awake with the lid closed"
   homepage "https://github.com/Anuj-er/Lidless"
-  url "https://github.com/Anuj-er/Lidless/archive/refs/tags/v2.0.0.tar.gz"
-  version "2.0.0"
-  sha256 "c971f1dca51d50853db36635d5c19cb222c125bbc87a0dcac60459add1a0e020"
+  url "https://github.com/Anuj-er/Lidless/archive/refs/tags/v2.1.0.tar.gz"
+  version "2.1.0"
+  sha256 "ea9805f4e4278113e7af5d688a1f34bbfe676a140ee9966ab6484b8f0170ef92"
   license "MIT"
-  revision 1
 
   depends_on :macos
 
@@ -20,11 +19,11 @@ class Lidless < Formula
     app = bundle/"Contents"
     (app/"MacOS").mkpath
     (app/"MacOS").install "Lidless"
-    # v2.0.0 shipped the README SVG but no compiled app icon.
-    icon = buildpath/"assets/AppIcon.icns"
-    icon = (tap&.path || path.dirname.parent)/"assets/AppIcon.icns" if version.to_s == "2.0.0" && !icon.file?
-    (app/"Resources").mkpath
-    cp icon, app/"Resources/AppIcon.icns"
+    (app/"Resources").install "assets/AppIcon.icns"
+    (app/"Resources").install "LICENSE" => "LICENSE.txt"
+    if File.exist?("scripts/make-guide.py")
+      system "python3", "scripts/make-guide.py", app/"Resources/Lidless.html"
+    end
     (app/"Info.plist").write <<~PLIST
       <?xml version="1.0" encoding="UTF-8"?>
       <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -59,22 +58,18 @@ class Lidless < Formula
       ☕ Lidless v#{version}
       You get the nap. Your Mac gets the night shift.
 
-      One-time setup
-      Allow only these two sleep commands for your account.
-      Run id -un to find your account name, then edit the dedicated file with
-        sudo visudo -f /etc/sudoers.d/lidless
-      Replace YOUR_USERNAME in this single line with that account name.
-        YOUR_USERNAME ALL=(root) NOPASSWD: /usr/bin/pmset -a disablesleep 0, /usr/bin/pmset -a disablesleep 1
-      Check the file with
-        sudo visudo -cf /etc/sudoers.d/lidless
-
-      Launch Lidless and look for the cup in your menu bar.
+      Open Lidless
         open "#{opt_prefix}/Lidless.app"
+
+      No Terminal commands are needed for sleep access. If prompted, choose
+      Set Up Sleep Access and approve the macOS administrator prompt.
+      If you choose Not Now, you can finish from the cup in the menu bar.
     EOS
   end
 
   test do
     assert_path_exists prefix/"Lidless.app/Contents/Resources/AppIcon.icns"
+    assert_path_exists prefix/"Lidless.app/Contents/Resources/LICENSE.txt"
     system "/usr/bin/codesign", "--verify", "--strict", prefix/"Lidless.app"
     system bin/"lidless", "--self-test"
   end

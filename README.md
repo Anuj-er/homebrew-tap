@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" width="104" alt="Lidless coffee cup">
+  <img src="assets/logo.svg" width="152" alt="Lidless coffee cup">
 </p>
 
 <h1 align="center">Lidless for Homebrew</h1>
@@ -11,6 +11,7 @@ Apple's Command Line Tools. You can install them with `xcode-select --install`.
 brew tap anuj-er/tap
 brew trust anuj-er/tap
 brew install lidless
+open "$(brew --prefix lidless)/Lidless.app"
 ```
 
 The trust command covers the whole tap. To trust only Lidless, use
@@ -18,21 +19,22 @@ The trust command covers the whole tap. To trust only Lidless, use
 
 ## First launch
 
-Lidless needs two system-wide power commands. Run `id -un` to find your
-account name. Edit the dedicated rule with `sudo visudo -f /etc/sudoers.d/lidless`.
-Replace `YOUR_USERNAME` in the line below. If you previously allowed unrestricted
-`pmset`, replace your old Lidless rule instead of adding a second one.
+Lidless handles sleep access in the app. No Terminal commands are needed for
+this step. Choose **Set Up Sleep Access** and approve the macOS administrator
+prompt. If access is already configured, Lidless skips this step. If you
+choose **Not Now**, you can try again from the menu-bar cup.
 
-```sudoers
-YOUR_USERNAME ALL=(root) NOPASSWD: /usr/bin/pmset -a disablesleep 0, /usr/bin/pmset -a disablesleep 1
-```
+Prefer to install without Terminal too? Download the
+[Lidless DMG](https://github.com/Anuj-er/Lidless/releases/latest) and drag
+Lidless to Applications.
 
-Any process under that account can run these two commands without a password.
-Validate the file with `sudo visudo -cf /etc/sudoers.d/lidless`, then open the app.
+Other apps running under your account can also use this permission to change
+system sleep. [Review or remove sleep access](https://github.com/Anuj-er/Lidless/blob/main/docs/SECURITY.md#permission-boundary).
 
-```bash
-open "$(brew --prefix lidless)/Lidless.app"
-```
+[Privacy policy](https://github.com/Anuj-er/Lidless/blob/main/docs/PRIVACY.md) ·
+[Terms of use](https://github.com/Anuj-er/Lidless/blob/main/docs/TERMS.md) ·
+[Support](https://github.com/Anuj-er/Lidless/blob/main/docs/SUPPORT.md) ·
+[MIT license](https://github.com/Anuj-er/Lidless/blob/main/LICENSE)
 
 ## Maintenance
 
@@ -41,5 +43,3 @@ open "$(brew --prefix lidless)/Lidless.app"
 - Update [Formula/lidless.rb](Formula/lidless.rb) using the tagged
   source archive. Keep the version, URL, and SHA-256 together. The
   DMG has its own checksum.
-- Keep [AppIcon.icns](assets/AppIcon.icns) in the tap for v2.0.0. Newer
-  releases include the compiled icon in their source archive.
